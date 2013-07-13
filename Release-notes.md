@@ -1,0 +1,10 @@
+**Version 1.1.1 :**
+- A previous authentication is not overriden by a new failed one (like Spring Security's behaviour)
+- Handle AJAX requests properly to return 401 error code instead of redirection to the provider (login page)
+
+**Version 1.1.0 :**
+- Switch to pac4j 1.4.0 : add CAS, OpenID and HTTP supports
+
+**Version 1.0.0 :**
+- This is the first version of the library
+- Support of DropBox, Facebook, GitHub, Google, LinkedIn, Twitter, Windows Live, WordPress and Yahoo
