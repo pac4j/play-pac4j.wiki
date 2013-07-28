@@ -1,4 +1,5 @@
 **Version 1.1.1 :**
+- Update to pac4j 1.4.1 : new LinkedIn OAuth 2.0 and Google OpenID providers
 - A previous authentication is not overriden by a new failed one (like Spring Security's behaviour)
 - Handle AJAX requests properly to return 401 error code instead of redirection to the provider (login page)
 
