@@ -1,9 +1,13 @@
 **Version 1.2.0 :**
 - Upgraded for Play 2.2
 - Callback urls can be dynamically computed according to the current host and port
+- remove myopenid.com support
+- add Paypal and vk.com support
 
 **Version 1.1.2-SNAPSHOT :**
 - Callback urls can be dynamically computed according to the current host and port
+- remove myopenid.com support
+- add Paypal and vk.com support
 
 **Version 1.1.1 :**
 - Update to pac4j 1.4.1 : new LinkedIn OAuth 2.0 and Google OpenID providers
