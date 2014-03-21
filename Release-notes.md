@@ -3,6 +3,7 @@
 - Callback urls can be dynamically computed according to the current host and port
 - remove myopenid.com support
 - add Paypal and vk.com support
+- add Foursquare support
 
 **Version 1.1.2-SNAPSHOT :**
 - Callback urls can be dynamically computed according to the current host and port
