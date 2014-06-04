@@ -1,23 +1,29 @@
-**Version 1.2.0 :**
+**Version 1.2.1:**
+- Add Bitbucket support
+
+**Version 1.1.3:**
+- Add Bitbucket support
+
+**Version 1.2.0:**
 - Upgraded for Play 2.2
 - Callback urls can be dynamically computed according to the current host and port
 - remove myopenid.com support
 - add Paypal and vk.com support
 - add Foursquare support
 
-**Version 1.1.2-SNAPSHOT :**
+**Version 1.1.2:**
 - Callback urls can be dynamically computed according to the current host and port
 - remove myopenid.com support
 - add Paypal and vk.com support
 
-**Version 1.1.1 :**
+**Version 1.1.1:**
 - Update to pac4j 1.4.1 : new LinkedIn OAuth 2.0 and Google OpenID providers
 - A previous authentication is not overriden by a new failed one (like Spring Security's behaviour)
 - Handle AJAX requests properly to return 401 error code instead of redirection to the provider (login page)
 
-**Version 1.1.0 :**
+**Version 1.1.0:**
 - Switch to pac4j 1.4.0 : add CAS, OpenID and HTTP supports
 
-**Version 1.0.0 :**
+**Version 1.0.0:**
 - This is the first version of the library
 - Support of DropBox, Facebook, GitHub, Google, LinkedIn, Twitter, Windows Live, WordPress and Yahoo
