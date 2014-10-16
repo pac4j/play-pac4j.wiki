@@ -1,4 +1,9 @@
-**Versions 1.3.0, 1.2.2 & 1.1.4:**
+**Version 1.3.0:**
+- Update to pac4j 1.6.0 (new Google App Engine module, support for Yahoo with OpenID, Support for ORCiD / OAuth)
+- Upgrade to Java 6
+- Support for Play 2.3
+
+**Versions 1.2.2 & 1.1.4:**
 - Update to pac4j 1.6.0 (new Google App Engine module, support for Yahoo with OpenID, Support for ORCiD / OAuth)
 - Upgrade to Java 6
 
