@@ -1,9 +1,9 @@
 **Version 1.4.0**:
-- Update to pac4j v1.7 (OpenID Connect + Strava)
+- Update to pac4j v1.7 (OpenID Connect + Strava - Google OpenID)
 - Support direct authenticated calls in Java
 
 **Versions 1.2.3 & 1.1.5**:
-- Update to pac4j v1.7 (OpenID Connect + Strava)
+- Update to pac4j v1.7 (OpenID Connect + Strava - Google OpenID)
 
 **Version 1.3.0:**
 - Update to pac4j 1.6.0 (new Google App Engine module, support for Yahoo with OpenID, Support for ORCiD / OAuth)
