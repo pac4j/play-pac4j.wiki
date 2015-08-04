@@ -1,3 +1,7 @@
+**Version 1.5.0**:
+- Upgrade to Play 2.4 (Java 8)
+- New SecurityCallbackController class, SecureController class and Security trait to replace the old CallbackController, JavaController and ScalaController
+
 **Version 1.4.0**:
 - Update to pac4j v1.7 (OpenID Connect + Strava - Google OpenID)
 - Support direct authenticated calls in Java
