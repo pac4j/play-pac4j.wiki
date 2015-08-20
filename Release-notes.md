@@ -1,3 +1,12 @@
+**Version 2.0.0**:
+- Fully based on dependency injection
+- Based on pac4j v1.8
+- Supports authorizations
+- Supports REST authentications (LDAP, JWT, MongoDB, SQL databases)
+- Supports application logout
+- Allows specific data store
+- Allows specific HTTP action handling
+
 **Version 1.5.0**:
 - Upgrade to Play 2.4 (Java 8)
 - New SecurityCallbackController class, SecureController class and Security trait to replace the old CallbackController, JavaController and ScalaController
