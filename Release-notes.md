@@ -1,10 +1,10 @@
 **Version 2.0.0**:
 - Fully based on dependency injection (Play 2.4)
-- Based on pac4j v1.8: REST support (basic auth, header, request parameter, IP), new authentication mechanisms (LDAP, JWT, SQL, MongoDB), authorizations
+- Based on pac4j v1.8: REST support (basic auth, header, request parameter, IP), new authentication mechanisms (LDAP, JWT, SQL, MongoDB, Stormpath), authorizations
 - Allow specific data store
 - Allow specific HTTP action handler
 - Application logout support
-- Url protection by multiple clients
+- A specific client can be dynamically selected for authentication
 
 **Version 1.5.0**:
 - Upgrade to Play 2.4 (Java 8)
