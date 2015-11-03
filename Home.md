@@ -1,1 +1,1 @@
-Welcome to the play-pac4j wiki!
+[Release notes](https://github.com/pac4j/play-pac4j/wiki/Release-notes)
