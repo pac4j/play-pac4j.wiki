@@ -1,1 +1,1 @@
-[Release notes](https://github.com/pac4j/play-pac4j/wiki/Release-notes)
+* [Release notes](https://github.com/pac4j/play-pac4j/wiki/Release-notes)
