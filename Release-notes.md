@@ -1,5 +1,12 @@
 See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
 
+**Version 2.1.0**:
+- The security can be handled via a specific filter
+
+**Version 2.0.1**:
+- The session store and default HTTP action handler are handled at the `Config` level
+- Upgrade to pac4j v1.8.8
+
 **Version 2.0.0**:
 - Fully based on dependency injection (Play 2.4)
 - Based on pac4j v1.8: REST support (basic auth, header, request parameter, IP), new authentication mechanisms (LDAP, JWT, SQL, MongoDB, Stormpath), authorizations
