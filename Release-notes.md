@@ -2,7 +2,7 @@ See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as w
 
 **Version 2.1.0**:
 - The security can be handled via a specific filter
-- The play-pac4j-java and play-pac4j-scala_2.11 have been merged into a single library: play-pac4j
+- The `play-pac4j-java` and `play-pac4j-scala_2.11` modules have been merged into a single library: `play-pac4j`
 - Upgrade to pac4j v1.8.6
 
 **Version 2.0.1**:
