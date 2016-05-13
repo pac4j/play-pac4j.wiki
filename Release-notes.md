@@ -1,5 +1,11 @@
 See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
 
+**Version 2.3.0**:
+- Upgrade to pac4j v1.9, but still Play 2.4
+
+**Version 2.2.0**:
+- Upgrade to Play 2.5
+
 **Version 2.1.0**:
 - The security can be handled via a specific filter
 - The `play-pac4j-java` and `play-pac4j-scala_2.11` modules have been merged into a single module: `play-pac4j`
