@@ -2,9 +2,11 @@ See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as w
 
 **Version 2.3.0**:
 - Upgrade to pac4j v1.9, but still Play 2.4
+- Multi-profiles support
+- the `RequiresAuthentication` annotation is renamed as `Secure` (in Java) and the `RequiresAuthentication` functions in the `Security` trait are renamed as `Secure` (in Scala)
 
 **Version 2.2.0**:
-- Upgrade to Play 2.5
+- Upgrade to Play 2.5, but still pac4j v1.8
 
 **Version 2.1.0**:
 - The security can be handled via a specific filter
