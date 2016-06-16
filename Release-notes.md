@@ -1,5 +1,8 @@
 See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
 
+**Version 2.4.0**:
+- Upgrade to Play 2.5
+
 **Version 2.3.0**:
 - Upgrade to pac4j v1.9, but still Play 2.4
 - Multi-profiles support
