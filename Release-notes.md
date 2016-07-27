@@ -1,6 +1,7 @@
 See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
 
 **Version 2.5.0**:
+- Upgrade to pac4j v1.9.1
 - Use the `CacheApi` instead of the `Cache` and make the `sessionStore` injectable
 
 **Version 2.4.0**:
