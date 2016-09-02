@@ -10,6 +10,7 @@ See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as w
 
 **Version 2.4.0**:
 - Upgrade to Play 2.5
+- Based on pac4j v1.9.0
 
 **Version 2.3.1**:
 - Upgrade to pac4j v1.9.1
