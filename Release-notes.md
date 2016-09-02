@@ -1,11 +1,19 @@
 See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
 
 **Version 2.5.0**:
-- Upgrade to pac4j v1.9.1
 - Use the `CacheApi` instead of the `Cache` and make the `sessionStore` injectable
+
+**Version 2.4.1**:
+- Upgrade to pac4j v1.9.1
+- Fix a bug in cookies (`null` domain or maxAge)
+- Use the `HttpExecutionContext` to make calls asynchronous
 
 **Version 2.4.0**:
 - Upgrade to Play 2.5
+
+**Version 2.3.1**:
+- Upgrade to pac4j v1.9.1
+- Fix a bug in cookies (`null` domain or maxAge)
 
 **Version 2.3.0**:
 - Upgrade to pac4j v1.9, but still Play 2.4
