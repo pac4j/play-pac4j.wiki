@@ -4,7 +4,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Use the `CacheApi` instead of the `Cache` and make the `sessionStore` injectable
 
 **Version 2.4.1**:
-- Upgrade to pac4j v1.9.1
+- Upgrade to pac4j v1.9.2
 - Fix a bug in cookies (`null` domain or maxAge)
 - Use the `HttpExecutionContext` to make calls asynchronous
 
@@ -13,7 +13,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Based on pac4j v1.9.0
 
 **Version 2.3.1**:
-- Upgrade to pac4j v1.9.1
+- Upgrade to pac4j v1.9.2
 - Fix a bug in cookies (`null` domain or maxAge)
 
 **Version 2.3.0**:
@@ -66,19 +66,19 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **Version 1.2.0:**
 - Upgraded for Play 2.2
-- Callback urls can be dynamically computed according to the current host and port
+- Callback URLs can be dynamically computed according to the current host and port
 - remove myopenid.com support
 - add Paypal and vk.com support
 - add Foursquare support
 
 **Version 1.1.2:**
-- Callback urls can be dynamically computed according to the current host and port
+- Callback URLs can be dynamically computed according to the current host and port
 - remove myopenid.com support
 - add Paypal and vk.com support
 
 **Version 1.1.1:**
 - Update to pac4j 1.4.1 : new LinkedIn OAuth 2.0 and Google OpenID providers
-- A previous authentication is not overriden by a new failed one (like Spring Security's behaviour)
+- A previous authentication is not overridden by a new failed one (like Spring Security's behaviour)
 - Handle AJAX requests properly to return 401 error code instead of redirection to the provider (login page)
 
 **Version 1.1.0:**
