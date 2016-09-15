@@ -2,6 +2,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **Version 2.5.0**:
 - Use the `CacheApi` instead of the `Cache` and make the `sessionStore` injectable
+- Merge the `profileTimeout` and `sessionTimeout` into a single `timeout`
 
 **Version 2.4.1**:
 - Upgrade to pac4j v1.9.2
