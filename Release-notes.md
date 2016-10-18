@@ -3,6 +3,9 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 **Version 2.6.0**:
 - Deadbolt 2 support (Java only)
 
+**Version 2.5.1**:
+- "request attributes" are not saved in the flash scope
+
 **Version 2.5.0**:
 - Use the `CacheApi` instead of the `Cache` and make the `sessionStore` injectable
 - Merge the `profileTimeout` and `sessionTimeout` into a single `timeout`
