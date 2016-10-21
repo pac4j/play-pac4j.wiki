@@ -5,11 +5,14 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **Version 2.5.1**:
 - "request attributes" are not saved in the flash scope
-- Upgrade to pac4j v1.9.3
+- Upgrade to pac4j v1.9.4
 
 **Version 2.5.0**:
 - Use the `CacheApi` instead of the `Cache` and make the `sessionStore` injectable
 - Merge the `profileTimeout` and `sessionTimeout` into a single `timeout`
+
+**Version 2.4.2**:
+- Upgrade to pac4j v1.9.4 (security fix)
 
 **Version 2.4.1**:
 - Upgrade to pac4j v1.9.2 (improved CAS, JWT and OpenID Connect supports)
@@ -19,6 +22,9 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 **Version 2.4.0**:
 - Upgrade to Play 2.5
 - Based on pac4j v1.9.0
+
+**Version 2.3.2**:
+- Upgrade to pac4j v1.9.4 (security fix)
 
 **Version 2.3.1**:
 - Upgrade to pac4j v1.9.2 (improved CAS, JWT and OpenID Connect supports)
