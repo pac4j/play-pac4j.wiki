@@ -3,8 +3,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 **Version 2.6.0**:
 - Deadbolt 2 support (Java only)
 
-**Version 2.5.1**:
-- "request attributes" are not saved in the flash scope
+**Version 2.5.2**:
 - Upgrade to pac4j v1.9.4
 
 **Version 2.5.0**:
