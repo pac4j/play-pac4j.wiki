@@ -1,7 +1,8 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
 **Version 2.6.2**:
-- Use the `Pac4jRoleHandler` for Deadbolt to determine permissions for roles
+- Added the `PlayCookieStore` to use the Play native cookie session to store data
+- Added the `Pac4jRoleHandler` for Deadbolt to determine permissions for roles
 
 **Version 2.6.1**:
 - Fix an issue with the `Security` trait when dealing with JSON
