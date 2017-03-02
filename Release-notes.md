@@ -1,5 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 3.0.0**:
+- Upgrade to pac4j v2
+- The `ApplicationLogoutController` has been renamed as `LogoutController` and the `PlayCacheStore` as `PlayCacheSessionStore`
+
 **Version 2.6.2**:
 - Added the `Pac4jRoleHandler` for Deadbolt to determine permissions for roles
 
