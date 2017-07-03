@@ -1,5 +1,8 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 4.0.0**:
+- Upgrade to Play 2.6
+
 **Version 3.0.0**:
 - Upgrade to pac4j v2
 - The `ApplicationLogoutController` has been renamed as `LogoutController` and the `PlayCacheStore` as `PlayCacheSessionStore`
