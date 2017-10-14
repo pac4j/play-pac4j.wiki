@@ -1,7 +1,7 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
 **Version 4.0.0**:
-- Upgrade to Play 2.6
+- Upgrade to Play 2.6.6
 - Upgrade to pac4j v2.1
 
 **Version 3.0.0**:
