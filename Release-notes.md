@@ -1,5 +1,8 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 4.1.1**:
+- Bugfix to avoid a NPE on the body parsing
+
 **Version 4.1.0**:
 - Matchers support
 - Handle body parameters in Scala
