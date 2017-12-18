@@ -1,5 +1,8 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 5.0.0**:
+- Upgrade to pac4j v2.2.1
+
 **Version 4.1.1**:
 - Bugfix to avoid a NPE on the body parsing
 
@@ -7,6 +10,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Matchers support
 - Handle body parameters in Scala
 - Deadbolt support in Scala
+- Upgrade to pac4j v2.2.0
 
 **Version 4.0.0**:
 - Upgrade to Play 2.6.6
