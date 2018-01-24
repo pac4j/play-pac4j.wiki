@@ -3,7 +3,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 **Version 5.0.0**:
 - Supports for Scala 2.11 and Scala 2.12: the artifact is `play-pac4j_2.x` (usage of `%%` recommended)
 - Upgrade to pac4j v2.2.1
-- Upgraded the `Security` trait
+- Revamped the `Security` trait
 
 **Version 4.1.1**:
 - Bugfix to avoid a NPE on the body parsing
