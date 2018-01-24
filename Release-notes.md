@@ -1,7 +1,7 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
 **Version 5.0.0**:
-- Supports for Scala 2.11 and Scala 2.12: the artifact is `play-pac4j_2.x`
+- Supports for Scala 2.11 and Scala 2.12: the artifact is `play-pac4j_2.x` (usage of `%%` recommended)
 - Upgrade to pac4j v2.2.1
 - Upgraded the `Security` trait
 
