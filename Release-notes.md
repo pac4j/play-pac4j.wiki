@@ -2,6 +2,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **Version 6.0.0**:
 - Upgrade to pac4j v3.0.0
+- Get the profile within a Twirl template via the `Pac4jScalaTemplateHelper`
 
 **Version 5.0.0**:
 - Supports for Scala 2.11 and Scala 2.12: the artifact is `play-pac4j_2.x` (usage of `%%` recommended)
