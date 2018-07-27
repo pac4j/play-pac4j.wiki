@@ -1,5 +1,11 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 6.1.0**:
+- Added a `PlayCookieSessionStore`
+
+**Version 6.0.1**:
+- Fix the default port in the `getServerPort` method
+
 **Version 6.0.0**:
 - Upgrade to pac4j v3.0.0
 - Get the profile within a Twirl template via the `Pac4jScalaTemplateHelper`
