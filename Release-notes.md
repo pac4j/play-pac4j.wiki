@@ -4,7 +4,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Added a `PlayCookieSessionStore`
 
 **Version 6.0.1**:
-- Fix the default port in the `getServerPort` method
+- Fix for the default port in the `getServerPort` method
 
 **Version 6.0.0**:
 - Upgrade to pac4j v3.0.0
