@@ -2,6 +2,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **Version 6.1.0**:
 - Added a `PlayCookieSessionStore`
+- Check authorizations using the `Pac4jScalaTemplateHelper`
 
 **Version 6.0.1**:
 - Fix for the default port in the `getServerPort` method
