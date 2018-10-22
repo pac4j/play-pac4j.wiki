@@ -1,3 +1,5 @@
+### 1) General
+
 You need to define the authentication mechanisms (`Client`) and authorization checks (`Authorizer`) you want.
 
 The configuration (`org.pac4j.core.config.Config`) contains all the clients and authorizers required by the application to handle security.
@@ -174,3 +176,49 @@ Notice that you can also configure a specific `HttpActionAdapter` to handle spec
 Notice that you can also define [matchers](http://www.pac4j.org/docs/matchers.html) via the `addMatcher(name, Matcher)` method.
 
 You can also define a specific `SecurityLogic` via the `setSecurityLogic` method.
+
+
+### 2) Choosing the right `PlaySessionStore`
+
+You have two options to store the profiles of your authenticated users:
+
+1) the `PlayCacheSessionStore` saves your data in the Play cache
+
+2) the `PlayCookieSessionStore` saves your data in the Play session (somehow preserving Play's statelessness).
+
+Bind the session store you want with the `PlaySessionStore`:
+
+*Java:*
+
+`bind(PlaySessionStore.class).to(PlayCacheSessionStore.class);`
+
+or
+
+`bind(PlaySessionStore.class).to(PlayCookieSessionStore.class);`
+
+*Scala:*
+
+`bind(classOf[PlaySessionStore]).to(classOf[PlayCacheSessionStore])`
+
+or
+
+`bind(classOf[PlaySessionStore]).to(classOf[PlayCookieSessionStore])`
+
+By default, the `PlayCookieSessionStore` internally uses a `ShiroAesDataEncrypter` to encrypt your data, which requires the `shiro-core` dependency to be explicitly declared.
+
+You can use your own `DataEncrypter` (or the `ShiroAesDataEncrypter` with your specific key) via:
+
+*Java:*
+
+```java
+DataEncrypter encrypter = new MyDataEncrypter();
+PlayCookieSessionStore playCookieSessionStore = new PlayCookieSessionStore(encrypter);
+bind(PlaySessionStore.class).toInstance(playCookieSessionStore);
+```
+*Scala:*
+
+```scala
+val encrypter = new MyDataEncrypter()
+val playCookieSessionStore = new PlayCookieSessionStore(encrypter)
+bind(classOf[PlaySessionStore]).toInstance(playCookieSessionStore)
+```
