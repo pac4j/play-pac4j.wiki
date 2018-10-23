@@ -1,4 +1,8 @@
-### 4.x -> 5.0.0
+### -> 7.x
+
+The `DefaultHttpActionAdapter` is deprecated and should be replaced by the `PlayHttpActionAdapter` which is the same component except the name.
+
+### 4.x -> 5.x
 
 The `play-pac4j` library has been renamed as `play-pac4j_2.11` when built with Scala 2.11 and as `play-pac4j_2.12` when built with Scala 2.12.
 
