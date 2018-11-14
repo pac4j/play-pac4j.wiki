@@ -4,6 +4,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Update to pac4j v3.3
 - `DefaultHttpActionAdapter` is renamed as `PlayHttpActionAdapter`
 - Scala `SecurityFilter` refactoring
+- `PlayCacheSessionStore` refactoring to allow session renewal
 
 **Version 6.1.0**:
 - Added a `PlayCookieSessionStore`
