@@ -184,7 +184,7 @@ You have two options to store the profiles of your authenticated users:
 
 1) the `PlayCacheSessionStore` saves your data in the Play cache
 
-2) the `PlayCookieSessionStore` saves your data in the Play session (somehow preserving Play's statelessness).
+2) the `PlayCookieSessionStore` saves your data in the Play session cookie (somehow preserving Play's statelessness) but **with the drawback of removing some data (access token, refresh token...)**
 
 Bind the session store you want with the `PlaySessionStore`:
 
