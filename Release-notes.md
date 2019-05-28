@@ -2,6 +2,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **Version 8.0.0**:
 - Update to Play 2.7.2
+- Update to pac4j v3.7.0
 
 **Version 7.0.1**:
 - Update to pac4j v3.6.1
