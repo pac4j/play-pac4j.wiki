@@ -2,6 +2,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **Version 8.0.2**:
 - Improve security on the `ShiroAesDataEncrypter`
+- Update to pac4j v3.8.3
 
 **Version 8.0.1**:
 - Fix a bug on the `PlayCacheSessionStore` when using a prefix
