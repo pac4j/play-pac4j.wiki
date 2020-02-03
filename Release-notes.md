@@ -1,5 +1,11 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 10.0.0*:
+- Upgrade to Play 2.8
+
+**Version 9.0.0**:
+- Upgrade to pac4j v4
+
 **Version 8.0.2**:
 - Improve security on the `ShiroAesDataEncrypter`
 - Update to pac4j v3.8.3
