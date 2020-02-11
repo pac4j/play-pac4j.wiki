@@ -2,6 +2,8 @@
 
 You no longer need to define a Play `HttpActionAdapter` at the `config` level as the `PlayHttpActionAdapter.INSTANCE` is used by default (except for Deadbolt). You may also set specific `Result`s via the `PlayHttpActionAdapter`.
 
+The specific keywords: `_anonymous_` and `_authenticated_` have been removed from the `SecurityFilter`. The regular pac4j capabilities must be used.
+
 ### -> 7.x
 
 The `DefaultHttpActionAdapter` is deprecated and should be replaced by the `PlayHttpActionAdapter` which is the same component except the name.
