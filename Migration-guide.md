@@ -1,3 +1,7 @@
+### -> 9.x
+
+You no longer need to define a Play `HttpActionAdapter` at the `config` level as the `PlayHttpActionAdapter.INSTANCE` is used by default (except for Deadbolt). You may also set specific `Result`s via the `PlayHttpActionAdapter`.
+
 ### -> 7.x
 
 The `DefaultHttpActionAdapter` is deprecated and should be replaced by the `PlayHttpActionAdapter` which is the same component except the name.
