@@ -4,6 +4,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Upgrade to Play 2.8
 
 **Version 9.0.0**:
+- Upgrade to Play 2.7.4
 - Upgrade to pac4j v4
 
 **Version 8.0.2**:
