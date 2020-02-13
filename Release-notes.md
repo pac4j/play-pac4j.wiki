@@ -4,6 +4,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Upgrade to Play 2.8
 
 **Version 9.0.0**:
+- Added Scala 2.13 support
 - Upgrade to Play 2.7.4
 - Big refactoring of the lib to use `Http.RequestHeader` instead of `Http.Context`
 - Upgrade to Deadbolt 2 v2.7.1
