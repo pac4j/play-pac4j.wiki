@@ -6,6 +6,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 **Version 9.0.0**:
 - Upgrade to Play 2.7.4
 - Upgrade to pac4j v4
+- Clean the `SecurityFilter` from the specific keywords: `_authenticated_` and `_anonymous_`
 
 **Version 8.0.2**:
 - Improve security on the `ShiroAesDataEncrypter`
