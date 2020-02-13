@@ -5,6 +5,8 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **Version 9.0.0**:
 - Upgrade to Play 2.7.4
+- Big refactoring of the lib to use `Http.RequestHeader` instead of `Http.Context`
+- Upgrade to Deadbolt 2 v2.7.1
 - Upgrade to pac4j v4
 - Clean the `SecurityFilter` from the specific keywords: `_authenticated_` and `_anonymous_`
 
