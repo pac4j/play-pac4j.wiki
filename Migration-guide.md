@@ -4,6 +4,22 @@ You no longer need to define a Play `HttpActionAdapter` at the `config` level as
 
 The specific keywords: `_anonymous_` and `_authenticated_` have been removed from the `SecurityFilter`. The regular pac4j capabilities must be used.
 
+The callback and logout controllers definition in the `routes` file must now include the `request`:
+
+```
+GET         /callback                         @org.pac4j.play.CallbackController.callback()
+POST        /callback                         @org.pac4j.play.CallbackController.callback()
+GET         /logout                           @org.pac4j.play.LogoutController.logout()
+```
+
+becomes
+
+```
+GET         /callback                         @org.pac4j.play.CallbackController.callback(request: Request)
+POST        /callback                         @org.pac4j.play.CallbackController.callback(request: Request)
+GET         /logout                           @org.pac4j.play.LogoutController.logout(request: Request)
+```
+
 ### -> 7.x
 
 The `DefaultHttpActionAdapter` is deprecated and should be replaced by the `PlayHttpActionAdapter` which is the same component except the name.
