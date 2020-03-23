@@ -30,7 +30,7 @@ The following parameters are available:
 In the `routes` file:
 
 ```properties
-GET     /logout     @org.pac4j.play.LogoutController.logout()
+GET     /logout     @org.pac4j.play.LogoutController.logout(request: Request)
 ```
 
 In the `SecurityModule`:
