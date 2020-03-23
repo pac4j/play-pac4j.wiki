@@ -22,7 +22,7 @@ The following parameters are available:
 In the `routes` file:
 
 ```properties
-GET    /callback    @org.pac4j.play.CallbackController.callback()
+GET    /callback    @org.pac4j.play.CallbackController.callback(request: Request)
 ```
 
 In the `SecurityModule`:
