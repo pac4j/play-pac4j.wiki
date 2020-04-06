@@ -1,6 +1,6 @@
 ### 1) Protect methods (`Secure`)
 
-You can protect (authentication + authorizations) the urls of your Play application by using the `Secure` annotation/function. It has the following behaviour:
+You can protect (authentication + authorizations) the URLs of your Play application by using the `Secure` annotation/function. It has the following behaviour:
 
 1) If the HTTP request matches the `matchers` configuration (or no `matchers` are defined), the security is applied. Otherwise, the user is automatically granted access.
 
