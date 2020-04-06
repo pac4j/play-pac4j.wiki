@@ -1,5 +1,7 @@
 ### -> 9.x
 
+Version 4.x of pac4j is now required.
+
 You no longer need to define a Play `HttpActionAdapter` at the `config` level as the `PlayHttpActionAdapter.INSTANCE` is used by default (except for Deadbolt). You may also set specific `Result`s via the `PlayHttpActionAdapter`.
 
 The specific keywords: `_anonymous_` and `_authenticated_` have been removed from the `SecurityFilter`. The regular pac4j capabilities must be used.
