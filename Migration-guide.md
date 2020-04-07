@@ -1,3 +1,7 @@
+### 9.x -> 10.x
+
+Play 2.8 is now used instead of Play 2.7.
+
 ### -> 9.x
 
 Version 4.x of pac4j is now required.
