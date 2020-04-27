@@ -1,12 +1,14 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
 **Version 10.0.1**:
+- Fix a backward compatibility issue on the `PlayCookieSessionStore`
 - Solves the definition of the callback endpoint for the `SecurityFilter`
 
 **Version 10.0.0**:
 - Upgrade to Play 2.8
 
 **Version 9.0.1**:
+- Fix a backward compatibility issue on the `PlayCookieSessionStore`
 - Solves the definition of the callback endpoint for the `SecurityFilter`
 
 **Version 9.0.0**:
