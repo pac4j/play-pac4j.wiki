@@ -4,6 +4,9 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Update to Play 2.8.2
 - Update to pac4j v4.1
 
+**Version 9.0.2**:
+- Update to pac4j v4.1
+
 **Version 10.0.1**:
 - Update to pac4j v4.0.1
 - Fix a backward compatibility issue on the `PlayCookieSessionStore`
