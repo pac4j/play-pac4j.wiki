@@ -6,6 +6,8 @@ The `multiProfile` and `saveInSession` options are now removed from the controll
 
 The custom `PlaySessionStore` has been replaced by the regular `SessionStore`.
 
+The `PlayCookieSessionStore` storage design has been refactored to reduce the size taken in the Play session.
+
 ### 9.x -> 10.x
 
 Play 2.8 is now used instead of Play 2.7.
