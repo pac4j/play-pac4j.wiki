@@ -1,6 +1,8 @@
-You can get the profile of the authenticated user using `profileManager.get(true)` (`false` not to use the session, but only the current HTTP request).
-You can test if the user is authenticated using `profileManager.isAuthenticated()`.
-You can get all the profiles of the authenticated user (if ever multiple ones are kept) using `profileManager.getAll(true)`.
+#### 1) `ProfileManager`
+
+You can get the profile of the authenticated user using the `ProfileManager`.
+
+**>> Read the [documentation](http://www.pac4j.org/docs/profile-manager.html) of the `ProfileManager` component**.
 
 Examples:
 
@@ -10,12 +12,12 @@ Examples:
 public class Application {
 
     @Inject
-    protected PlaySessionStore playSessionStore;
+    protected SessionStore playSessionStore;
 
     public Result getUserProfile() {
-        PlayWebContext webContext = new PlayWebContext(ctx(), playSessionStore)
-        ProfileManager<CommonProfile> profileManager = new ProfileManager(webContext);
-        Optional<CommonProfile> profile = profileManager.get(true);
+        PlayWebContext webContext = new PlayWebContext(ctx())
+        ProfileManager profileManager = new ProfileManager(webContext, playSessionStore);
+        Optional profile = profileManager.getProfile();
         ....
     }
 
@@ -25,32 +27,18 @@ public class Application {
 *In Scala:*
 
 ```scala
-class Application @Inject()(sessionStore: PlaySessionStore, val controllerComponents: ControllerComponents) extends Controller {
+class Application @Inject()(playSessionStore: SessionStore, val controllerComponents: ControllerComponents) extends Controller {
 
     def getUserProfile() = Action { request =>
-        val webContext = new PlayWebContext(request, playSessionStore)
-        val profileManager = new ProfileManager[CommonProfile](webContext)
-        val profile = profileManager.get(true)
+        val webContext = new PlayWebContext(request)
+        val profileManager = new ProfileManager(webContext, playSessionStore)
+        val profile = profileManager.getProfile()
         ....
     }
 }
 ```
 
-The retrieved profile is at least a `CommonProfile`, from which you can retrieve the most common attributes that all profiles share. But you can also cast the user profile to the appropriate profile according to the provider used for authentication. For example, after a Facebook authentication:
-
-*In Java:*
-
-```java
-FacebookProfile facebookProfile = (FacebookProfile) commonProfile;
-```
-
-*In Scala:*
-
-```scala
-val facebookProfile = commonProfile.asInstanceOf[FacebookProfile]
-```
-
-#### 5.1) Get the user profile (`ProfileManager`) within a twirl template (scala)
+#### 2) Get the user profile within a twirl template (scala)
 
 To retrive the current profile/profiles or ProfileManager within a twirl template you can inject the: Pac4jScalaTemplateHelper in to your controller or template.
 
