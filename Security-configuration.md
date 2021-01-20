@@ -1,8 +1,8 @@
 ### 1) General
 
-You need to define the authentication mechanisms (`Client`) and authorization checks (`Authorizer`) you want.
+You need to define the security configuration (authentication and authorization mechanisms) in a `Config` component.
 
-The configuration (`org.pac4j.core.config.Config`) contains all the clients and authorizers required by the application to handle security.
+**>> Read the [documentation](http://www.pac4j.org/docs/config.html) of the `Config` component**.
 
 The `Config` is bound for injection in a `SecurityModule` (or whatever the name you call it):
 
@@ -169,16 +169,8 @@ class SecurityModule(environment: Environment, configuration: Configuration) ext
 
 See a [full example here](https://github.com/pac4j/play-pac4j-scala-demo/blob/master/app/modules/SecurityModule.scala).
 
-`http://localhost:8080/callback` is the url of the callback endpoint, which is only necessary for indirect clients.
 
-Notice that you can also configure a specific `HttpActionAdapter` to handle specific HTTP actions (like redirections, forbidden / unauthorized pages) via the `setHttpActionAdapter` method of the `Config` object. The default available implementation is the `DefaultHttpActionAdapter`, but you can subclass it to define your own HTTP 401 / 403 error pages for example.
-
-Notice that you can also define [matchers](http://www.pac4j.org/docs/matchers.html) via the `addMatcher(name, Matcher)` method.
-
-You can also define a specific `SecurityLogic` via the `setSecurityLogic` method.
-
-
-### 2) Choosing the right `PlaySessionStore`
+### 2) Choose the right `SessionStore`
 
 You have two options to store the profiles of your authenticated users:
 
@@ -186,23 +178,23 @@ You have two options to store the profiles of your authenticated users:
 
 2) the `PlayCookieSessionStore` saves your data in the Play session cookie (somehow preserving Play's statelessness) but **with the drawback of removing some data (access token, refresh token...)**
 
-Bind the session store you want with the `PlaySessionStore`:
+Bind the session store you want with the `SessionStore`:
 
 *Java:*
 
-`bind(PlaySessionStore.class).to(PlayCacheSessionStore.class);`
+`bind(SessionStore.class).to(PlayCacheSessionStore.class);`
 
 or
 
-`bind(PlaySessionStore.class).to(PlayCookieSessionStore.class);`
+`bind(SessionStore.class).to(PlayCookieSessionStore.class);`
 
 *Scala:*
 
-`bind(classOf[PlaySessionStore]).to(classOf[PlayCacheSessionStore])`
+`bind(classOf[SessionStore]).to(classOf[PlayCacheSessionStore])`
 
 or
 
-`bind(classOf[PlaySessionStore]).to(classOf[PlayCookieSessionStore])`
+`bind(classOf[SessionStore]).to(classOf[PlayCookieSessionStore])`
 
 By default, the `PlayCookieSessionStore` internally uses a `ShiroAesDataEncrypter` to encrypt your data, which requires the `shiro-core` dependency to be explicitly declared.
 
