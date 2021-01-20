@@ -1,3 +1,11 @@
+### -> 11.0.0-x
+
+Version 5.x of pac4j is now required. JDK 11 is required too.
+
+The `multiProfile` and `saveInSession` options are now removed from the controllers and handled at the `Client` level.
+
+The custom `PlaySessionStore` has been replaced by the regular `SessionStore`.
+
 ### 9.x -> 10.x
 
 Play 2.8 is now used instead of Play 2.7.
