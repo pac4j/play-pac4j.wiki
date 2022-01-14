@@ -1,5 +1,8 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 11.1.0-PLAY2.8**:
+- Update to pac4j v5.3
+
 **Version 11.0.0-PLAY2.8**:
 - Update to pac4j v5
 
