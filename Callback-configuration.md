@@ -25,5 +25,3 @@ val callbackController = new CallbackController()
 callbackController.setDefaultUrl("/")
 bind(classOf[CallbackController]).toInstance(callbackController)
 ```
-
-The default internal components of the `CallbackController` are: `PlayHttpActionAdapter.INSTANCE`, `DefaultCallbackLogic.INSTANCE`, `PlayContextFactory.INSTANCE` and the injected `sessionStore`.
