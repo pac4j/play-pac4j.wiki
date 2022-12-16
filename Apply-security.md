@@ -27,8 +27,6 @@ class MyController @Inject()(val controllerComponents: SecurityComponents) exten
 }
 ```
 
-The default internal components of the `Secure` annotation/function are: `PlayHttpActionAdapter.INSTANCE`, `DefaultSecurityLogic.INSTANCE`, `PlayContextFactory.INSTANCE` and the injected `sessionStore`.
-
 ### 2) Protect URLs via the `SecurityFilter`
 
 In order to protect multiple urls at the same time, you can use the `SecurityFilter`.
