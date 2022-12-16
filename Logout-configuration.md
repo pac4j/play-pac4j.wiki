@@ -26,4 +26,3 @@ logoutController.setDefaultUrl("/")
 bind(classOf[LogoutController]).toInstance(logoutController)
 ```
 
-The default internal components of the `LogoutController` are: `PlayHttpActionAdapter.INSTANCE`, `DefaultLogoutLogic.INSTANCE`, `PlayContextFactory.INSTANCE` and the injected `sessionStore`.
