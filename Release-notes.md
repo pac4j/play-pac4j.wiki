@@ -1,5 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**Version 12.0.0**:
+- Update to pac4j v6 and JDK 17
+- Removed Deadbolt support
+
 **Version 11.1.0-PLAY2.8**:
 - Update to pac4j v5.3
 
