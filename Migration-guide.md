@@ -4,6 +4,8 @@ Version 6.x of pac4j and JDK 17 are now required.
 
 Deadbolt is no longer supported.
 
+The Play `SessionStore` is no longer binded with Guice, but defined via the `config.setSessionStoreFactory` method.
+
 ### -> 11.0.0-x
 
 Version 5.x of pac4j is now required. JDK 11 is required too.
