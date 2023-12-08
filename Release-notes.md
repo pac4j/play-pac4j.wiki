@@ -8,6 +8,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 - Removed the ` play-pac4j_2.12` module and added the `play-pac4j_3` module (Scala 3 support)
 
 **Version 12.0.0-PLAY2.8**:
+- Use `JsonSerializer` for `PlayCacheStore` and `PlayCookieSessionStore`
 - Update to pac4j v6 and JDK 17
 - Removed Deadbolt support
 
