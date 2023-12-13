@@ -3,7 +3,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 **Version 12.0.0-PLAY3.0**:
 - Update to Play 3.0
 
-**Version 12.0.0-PLAY2.8**:
+**Version 12.0.0-PLAY2.9**:
 - Update to Play 2.9
 - Removed the ` play-pac4j_2.12` module and added the `play-pac4j_3` module (Scala 3 support)
 
