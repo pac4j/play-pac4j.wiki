@@ -1,7 +1,7 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
 **Version 13.0.0-PLAY3.0**
-- `JdkAesDataEncrypter` replaces `ShiroAesDataEncrypter`
+- `JdkAesDataEncrypter` replaces `ShiroAesDataEncrypter` for security reasons
 
 **Version 12.0.1-PLAY3.0**, **Version 12.0.1-PLAY2.9**, **Version 12.0.0-PLAY2.8**:
 - Allow multiple definitions of the same path with different matchers for the `SecurityFilter`
