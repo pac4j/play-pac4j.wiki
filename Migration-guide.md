@@ -1,3 +1,7 @@
+### -> 13.x
+
+- `JdkAesDataEncrypter` replaces `ShiroAesDataEncrypter`
+
 ### -> 12.x
 
 Version 6.x of pac4j and JDK 17 are now required.
