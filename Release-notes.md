@@ -1,7 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
-**Version 13.0.1/2/3-PLAY3.0**
+**Version 13.0.3-PLAY3.0**
 - Fix the session cookie recreation
+- Update to pac4j v6.4.3
+- Simplify `SecureAction`
 
 **Version 13.0.0-PLAY3.0**
 - `JdkAesDataEncrypter` replaces `ShiroAesDataEncrypter` for security reasons
