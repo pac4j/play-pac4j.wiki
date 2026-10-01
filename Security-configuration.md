@@ -1,223 +1,152 @@
-### 1) General
+## 1) Configure clients and the session store
 
-You need to define the security configuration (authentication and authorization mechanisms) in a `Config` component.
+These examples target **14.0.0** and use OpenID Connect with `pac4j-oidc` **6.5.9**. The [pac4j Config documentation](https://www.pac4j.org/docs/config.html) explains clients, authorizers and matchers.
 
-**>> Read the [documentation](http://www.pac4j.org/docs/config.html) of the `Config` component**.
+Register your module and configure your identity provider in `conf/application.conf`:
 
-The `Config` is bound for injection in a `SecurityModule` (or whatever the name you call it):
+```hocon
+play.modules.enabled += "modules.SecurityModule"
+play.http.secret.key = ${APPLICATION_SECRET}
 
-*In Java:*
+baseUrl = "http://localhost:9000"
+oidc.clientId = ${OIDC_CLIENT_ID}
+oidc.secret = ${OIDC_CLIENT_SECRET}
+oidc.discoveryUri = "https://identity.example.com/.well-known/openid-configuration"
+```
+
+Set these environment variables and replace the discovery URL with your provider's endpoint. In deployment, set `baseUrl` to the application's public URL and register its `/callback` URL with the provider. Keep `APPLICATION_SECRET` stable across restarts and identical on all application nodes.
+
+### Java — `app/modules/SecurityModule.java`
 
 ```java
+package modules;
+
+import com.google.inject.AbstractModule;
+import com.google.inject.Provides;
+import javax.inject.Singleton;
+import org.pac4j.core.authorization.authorizer.RequireAnyRoleAuthorizer;
+import org.pac4j.core.client.Clients;
+import org.pac4j.core.config.Config;
+import org.pac4j.oidc.client.OidcClient;
+import org.pac4j.oidc.config.OidcConfiguration;
+import org.pac4j.play.CallbackController;
+import org.pac4j.play.LogoutController;
+import org.pac4j.play.store.PlayCookieSessionStore;
+
 public class SecurityModule extends AbstractModule {
-
-    ...
-
     @Override
     protected void configure() {
+        final CallbackController callback = new CallbackController();
+        callback.setDefaultUrl("/");
+        bind(CallbackController.class).toInstance(callback);
 
-        bind(HandlerCache.class).to(Pac4jHandlerCache.class);
-        bind(Pac4jRoleHandler.class).to(MyPac4jRoleHandler.class);
-
-        //final PlayCacheSessionStore playCacheSessionStore = new PlayCacheSessionStore(getProvider(SyncCacheApi.class));
-        //bind(SessionStore.class).toInstance(playCacheSessionStore);
-        bind(SessionStore.class).to(PlayCacheSessionStore.class);
-
-        // callback
-        final CallbackController callbackController = new CallbackController();
-        callbackController.setDefaultUrl("/");
-        callbackController.setRenewSession(true);
-        bind(CallbackController.class).toInstance(callbackController);
-
-        // logout
-        final LogoutController logoutController = new LogoutController();
-        logoutController.setDefaultUrl("/?defaulturlafterlogout");
-        logoutController.setDestroySession(true);
-        bind(LogoutController.class).toInstance(logoutController);
+        final LogoutController logout = new LogoutController();
+        logout.setDefaultUrl("/");
+        logout.setDestroySession(true);
+        bind(LogoutController.class).toInstance(logout);
     }
 
-    @Provides @Singleton
-    protected FacebookClient provideFacebookClient() {
-        final String fbId = configuration.getString("fbId");
-        final String fbSecret = configuration.getString("fbSecret");
-        final FacebookClient fbClient = new FacebookClient(fbId, fbSecret);
-        fbClient.setMultiProfile(true);
-        return fbClient;
+    @Provides
+    @Singleton
+    protected Config provideConfig(com.typesafe.config.Config settings,
+                                   PlayCookieSessionStore sessionStore) {
+        final OidcConfiguration oidc = new OidcConfiguration();
+        oidc.setClientId(settings.getString("oidc.clientId"));
+        oidc.setSecret(settings.getString("oidc.secret"));
+        oidc.setDiscoveryURI(settings.getString("oidc.discoveryUri"));
 
-    }
-
-    @Provides @Singleton
-    protected TwitterClient provideTwitterClient() {
-        return new TwitterClient("HVSQGAw2XmiwcKOTvZFbQ", "FSiO9G9VRR4KCuksky0kgGuo8gAVndYymr4Nl7qc8AA");
-    }
-
-    @Provides @Singleton
-    protected FormClient provideFormClient() {
-        return new FormClient(baseUrl + "/loginForm", new SimpleTestUsernamePasswordAuthenticator());
-    }
-
-    @Provides @Singleton
-    protected IndirectBasicAuthClient provideIndirectBasicAuthClient() {
-        return new IndirectBasicAuthClient(new SimpleTestUsernamePasswordAuthenticator());
-    }
-
-    @Provides @Singleton
-    protected CasProxyReceptor provideCasProxyReceptor() {
-        return new CasProxyReceptor();
-    }
-
-    ...
-
-    @Provides @Singleton
-    protected Config provideConfig(FacebookClient facebookClient, TwitterClient twitterClient, FormClient formClient,
-                                   IndirectBasicAuthClient indirectBasicAuthClient, CasClient casClient, SAML2Client saml2Client,
-                                   OidcClient oidcClient, ParameterClient parameterClient, DirectBasicAuthClient directBasicAuthClient,
-                                   CasProxyReceptor casProxyReceptor, DirectFormClient directFormClient) {
-
-        //casClient.getConfiguration().setProxyReceptor(casProxyReceptor);
-
-        final Clients clients = new Clients(baseUrl + "/callback", facebookClient, twitterClient, formClient,
-                indirectBasicAuthClient, casClient, saml2Client, oidcClient, parameterClient, directBasicAuthClient,
-                new AnonymousClient(), directFormClient);
-
-        PlayHttpActionAdapter.INSTANCE.getResults().put(HttpConstants.UNAUTHORIZED, unauthorized(views.html.error401.render().toString()).as((HttpConstants.HTML_CONTENT_TYPE)));
-        PlayHttpActionAdapter.INSTANCE.getResults().put(HttpConstants.FORBIDDEN, forbidden(views.html.error403.render().toString()).as((HttpConstants.HTML_CONTENT_TYPE)));
-
+        final Clients clients = new Clients(settings.getString("baseUrl") + "/callback",
+                new OidcClient(oidc));
         final Config config = new Config(clients);
+        config.setSessionStoreFactory(parameters -> sessionStore);
         config.addAuthorizer("admin", new RequireAnyRoleAuthorizer("ROLE_ADMIN"));
-        config.addAuthorizer("custom", new CustomAuthorizer());
-        config.addMatcher("excludedPath", new PathMatcher().excludeRegex("^/facebook/notprotected\\.html$"));
-        // for deadbolt:
-        config.setHttpActionAdapter(PlayHttpActionAdapter.INSTANCE);
         return config;
     }
 }
 ```
 
-See a [full example here](https://github.com/pac4j/play-pac4j-java-demo/blob/master/app/modules/SecurityModule.java).
-
-*In Scala:*
+### Scala — `app/modules/SecurityModule.scala`
 
 ```scala
-class SecurityModule(environment: Environment, configuration: Configuration) extends AbstractModule {
+package modules
 
-  val baseUrl = configuration.get[String]("baseUrl")
+import com.google.inject.{AbstractModule, Provides}
+import javax.inject.Singleton
+import org.pac4j.core.authorization.authorizer.RequireAnyRoleAuthorizer
+import org.pac4j.core.client.Clients
+import org.pac4j.core.config.Config
+import org.pac4j.oidc.client.OidcClient
+import org.pac4j.oidc.config.OidcConfiguration
+import org.pac4j.play.{CallbackController, LogoutController}
+import org.pac4j.play.scala.{DefaultSecurityComponents, SecurityComponents}
+import org.pac4j.play.store.PlayCookieSessionStore
+import play.api.Configuration
 
+class SecurityModule extends AbstractModule {
   override def configure(): Unit = {
-
-    val sKey = configuration.get[String]("play.http.secret.key").substring(0, 16)
-    val dataEncrypter = new ShiroAesDataEncrypter(sKey.getBytes(StandardCharsets.UTF_8))
-    val playSessionStore = new PlayCookieSessionStore(dataEncrypter)
-    bind(classOf[SessionStore]).toInstance(playSessionStore)
-
     bind(classOf[SecurityComponents]).to(classOf[DefaultSecurityComponents])
 
-    bind(classOf[Pac4jScalaTemplateHelper[CommonProfile]])
+    val callback = new CallbackController()
+    callback.setDefaultUrl("/")
+    bind(classOf[CallbackController]).toInstance(callback)
 
-    // callback
-    val callbackController = new CallbackController()
-    callbackController.setDefaultUrl("/?defaulturlafterlogout")
-    bind(classOf[CallbackController]).toInstance(callbackController)
-
-    // logout
-    val logoutController = new LogoutController()
-    logoutController.setDefaultUrl("/")
-    bind(classOf[LogoutController]).toInstance(logoutController)
-  }
-
-  ...
- 
-  @Provides
-  def provideCasClient(casProxyReceptor: CasProxyReceptor) = {
-    val casConfiguration = new CasConfiguration("https://casserverpac4j.herokuapp.com/login")
-    //val casConfiguration = new CasConfiguration("http://localhost:8888/cas/login")
-    casConfiguration.setProtocol(CasProtocol.CAS20)
-    //casConfiguration.setProxyReceptor(casProxyReceptor)
-    new CasClient(casConfiguration)
+    val logout = new LogoutController()
+    logout.setDefaultUrl("/")
+    logout.setDestroySession(true)
+    bind(classOf[LogoutController]).toInstance(logout)
   }
 
   @Provides
-  def provideSaml2Client: SAML2Client = {
-    val cfg = new SAML2Configuration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:openidp-feide.xml")
-    cfg.setMaximumAuthenticationLifetime(3600)
-    cfg.setServiceProviderEntityId("urn:mace:saml:pac4j.org")
-    cfg.setServiceProviderMetadataPath(new File("target", "sp-metadata.xml").getAbsolutePath)
-    new SAML2Client(cfg)
-  }
+  @Singleton
+  def provideConfig(settings: Configuration, sessionStore: PlayCookieSessionStore): Config = {
+    val oidc = new OidcConfiguration()
+    oidc.setClientId(settings.get[String]("oidc.clientId"))
+    oidc.setSecret(settings.get[String]("oidc.secret"))
+    oidc.setDiscoveryURI(settings.get[String]("oidc.discoveryUri"))
 
-  @Provides
-  def provideOidcClient: OidcClient = {
-    val oidcConfiguration = new OidcConfiguration()
-    oidcConfiguration.setClientId("343992089165-i1es0qvej18asl33mvlbeq750i3ko32k.apps.googleusercontent.com")
-    oidcConfiguration.setSecret("unXK_RSCbCXLTic2JACTiAo9")
-    oidcConfiguration.setDiscoveryURI("https://accounts.google.com/.well-known/openid-configuration")
-    oidcConfiguration.addCustomParam("prompt", "consent")
-    val oidcClient = new OidcClient(oidcConfiguration)
-    oidcClient.addAuthorizationGenerator(new RoleAdminAuthGenerator)
-    oidcClient
-  }
-
-  @Provides
-  def provideConfig(facebookClient: FacebookClient, twitterClient: TwitterClient, formClient: FormClient, indirectBasicAuthClient: IndirectBasicAuthClient,
-                    casClient: CasClient, saml2Client: SAML2Client, oidcClient: OidcClient, parameterClient: ParameterClient, directBasicAuthClient: DirectBasicAuthClient): Config = {
-    val clients = new Clients(baseUrl + "/callback", facebookClient, twitterClient, formClient,
-      indirectBasicAuthClient, casClient, saml2Client, oidcClient, parameterClient, directBasicAuthClient,
-      new AnonymousClient())
-
+    val clients = new Clients(settings.get[String]("baseUrl") + "/callback", new OidcClient(oidc))
     val config = new Config(clients)
+    config.setSessionStoreFactory(_ => sessionStore)
     config.addAuthorizer("admin", new RequireAnyRoleAuthorizer("ROLE_ADMIN"))
-    config.addAuthorizer("custom", new CustomAuthorizer)
-    config.addMatcher("excludedPath", new PathMatcher().excludeRegex("^/facebook/notprotected\\.html$"))
-    config.setHttpActionAdapter(new DemoHttpActionAdapter())
     config
   }
 }
 ```
 
-See a [full example here](https://github.com/pac4j/play-pac4j-scala-demo/blob/master/app/modules/SecurityModule.scala).
+Use the module for your application's language. Map your provider's roles onto pac4j profiles before using the `admin` authorizer; defining an authorizer does not grant users roles. The Play framework adapter supplies the default web context factory and HTTP action adapter.
 
+The **session store factory must be set on `Config`**, as above. A Guice binding for `SessionStore` alone does not configure pac4j.
 
-### 2) Choose the right `SessionStore`
+## 2) Choose a session store
 
-You have two options to store the profiles of your authenticated users:
+### `PlayCookieSessionStore`
 
-1) the `PlayCacheSessionStore` saves your data in the Play cache
+The examples inject this store. It serializes, compresses and encrypts pac4j data inside the Play session cookie. It clears profile login data, including access and refresh tokens, to reduce the stored profile size. Choose a cache store if your application needs to retain that data.
 
-2) the `PlayCookieSessionStore` saves your data in the Play session cookie (somehow preserving Play's statelessness) but **with the drawback of removing some data (access token, refresh token...)**
+In v14, Play injection derives a stable AES key from `play.http.secret.key`. Sessions can be read after a restart and by other nodes using the same secret. No Shiro dependency is needed.
 
-Bind the session store you want with the `SessionStore`:
+An unreadable pac4j cookie entry, including one encrypted with an old key, is discarded so the user can create a new session. The store preserves unrelated Play session entries. Changing Play's application secret also affects Play's own session signature and may invalidate the entire session.
 
-*Java:*
-
-`bind(SessionStore.class).to(PlayCacheSessionStore.class);`
-
-or
-
-`bind(SessionStore.class).to(PlayCookieSessionStore.class);`
-
-*Scala:*
-
-`bind(classOf[SessionStore]).to(classOf[PlayCacheSessionStore])`
-
-or
-
-`bind(classOf[SessionStore]).to(classOf[PlayCookieSessionStore])`
-
-By default, the `PlayCookieSessionStore` internally uses a `ShiroAesDataEncrypter` to encrypt your data, which requires the `shiro-core` dependency to be explicitly declared.
-
-You can use your own `DataEncrypter` (or the `ShiroAesDataEncrypter` with your specific key) via:
-
-*Java:*
+For manual construction, supply a `DataEncrypter` explicitly. For example, with a Base64-encoded, persistent **16-byte AES key** stored in your application's secret configuration:
 
 ```java
-DataEncrypter encrypter = new MyDataEncrypter();
-PlayCookieSessionStore playCookieSessionStore = new PlayCookieSessionStore(encrypter);
-bind(PlaySessionStore.class).toInstance(playCookieSessionStore);
+byte[] key = java.util.Base64.getDecoder().decode(settings.getString("pac4j.cookie.key"));
+var store = new PlayCookieSessionStore(new org.pac4j.play.store.JdkAesDataEncrypter(key));
+config.setSessionStoreFactory(parameters -> store);
 ```
-*Scala:*
 
 ```scala
-val encrypter = new MyDataEncrypter()
-val playCookieSessionStore = new PlayCookieSessionStore(encrypter)
-bind(classOf[PlaySessionStore]).toInstance(playCookieSessionStore)
+val key = java.util.Base64.getDecoder.decode(settings.get[String]("pac4j.cookie.key"))
+val store = new PlayCookieSessionStore(new org.pac4j.play.store.JdkAesDataEncrypter(key))
+config.setSessionStoreFactory(_ => store)
 ```
+
+The no-argument `PlayCookieSessionStore()` constructor requires `setDataEncrypter(...)` before reading an existing cookie or writing session data. A no-argument `JdkAesDataEncrypter()` generates a random key and is unsuitable for retaining sessions across instances or restarts.
+
+### `PlayCacheSessionStore`
+
+This store keeps pac4j data in the Play cache and an identifier in the Play session cookie. Add a [Play cache implementation](https://www.playframework.com/documentation/3.0.x/JavaCache), for example `caffeine` in `build.sbt`.
+
+In either provider above, replace the injected `PlayCookieSessionStore` parameter with `org.pac4j.play.store.PlayCacheSessionStore` and retain `config.setSessionStoreFactory(...)`. For multiple application nodes, use a shared cache or a deployment arrangement that keeps a user's requests on the node holding the session. Cache expiry or eviction ends the stored session.
+
+Continue with [callback configuration](https://github.com/pac4j/play-pac4j/wiki/Callback-configuration), [logout configuration](https://github.com/pac4j/play-pac4j/wiki/Logout-configuration) and [applying security](https://github.com/pac4j/play-pac4j/wiki/Apply-security).

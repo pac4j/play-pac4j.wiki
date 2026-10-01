@@ -1,77 +1,114 @@
-#### 1) `ProfileManager`
+## 1) Read profiles through the configured factories
 
-You can get the profile of the authenticated user using the `ProfileManager`.
+Use the current request and the `SessionStoreFactory` from your pac4j `Config`. This retrieves profiles using the same store as authentication. See the [ProfileManager documentation](https://www.pac4j.org/docs/profile-manager.html).
 
-**>> Read the [documentation](http://www.pac4j.org/docs/profile-manager.html) of the `ProfileManager` component**.
-
-Examples:
-
-*In Java:*
+### Java
 
 ```java
-public class Application {
+package controllers;
+
+import javax.inject.Inject;
+import org.pac4j.core.adapter.FrameworkAdapter;
+import org.pac4j.core.config.Config;
+import org.pac4j.play.PlayWebContext;
+import org.pac4j.play.context.PlayFrameworkParameters;
+import org.pac4j.play.java.Secure;
+import play.mvc.Controller;
+import play.mvc.Http;
+import play.mvc.Result;
+
+public class ProfileController extends Controller {
+    private final Config config;
 
     @Inject
-    protected SessionStore playSessionStore;
-
-    public Result getUserProfile() {
-        PlayWebContext webContext = new PlayWebContext(ctx())
-        ProfileManager profileManager = new ProfileManager(webContext, playSessionStore);
-        Optional profile = profileManager.getProfile();
-        ....
+    public ProfileController(Config config) {
+        this.config = config;
     }
 
-}
-```
-
-*In Scala:*
-
-```scala
-class Application @Inject()(playSessionStore: SessionStore, val controllerComponents: ControllerComponents) extends Controller {
-
-    def getUserProfile() = Action { request =>
-        val webContext = new PlayWebContext(request)
-        val profileManager = new ProfileManager(webContext, playSessionStore)
-        val profile = profileManager.getProfile()
-        ....
+    @Secure(clients = "OidcClient")
+    public Result profile(Http.Request request) {
+        FrameworkAdapter.INSTANCE.applyDefaultSettingsIfUndefined(config);
+        final var parameters = new PlayFrameworkParameters(request);
+        final var context = (PlayWebContext) config.getWebContextFactory().newContext(parameters);
+        final var store = config.getSessionStoreFactory().newSessionStore(parameters);
+        final var manager = config.getProfileManagerFactory().apply(context, store);
+        final var result = manager.getProfile()
+                .map(profile -> ok(profile.getId()))
+                .orElseGet(() -> unauthorized("No authenticated profile"));
+        return context.supplementResponse(result);
     }
 }
 ```
 
-#### 2) Get the user profile within a twirl template (scala)
+The `routes` entry for this Java action must include its request argument, for example `GET /profile controllers.ProfileController.profile(request: Request)`.
 
-To retrive the current profile/profiles or ProfileManager within a twirl template you can inject the: Pac4jScalaTemplateHelper in to your controller or template.
+### Scala
 
-First you have to register the Pac4jScalaTemplateHelper in your SecurityModule like this:
-
-```scala
-bind(classOf[Pac4jScalaTemplateHelper[CommonProfile]])
-```
-
-Than in your Controller inject the Pac4jScalaTemplateHelper as an implicit:
+Within `Secure`, profiles are already available on the authenticated request:
 
 ```scala
-class ApplicationWithScalaHelper @Inject()(implicit val pac4jTemplateHelper: Pac4jScalaTemplateHelper[CommonProfile] ...
-```
+package controllers
 
-In your action you must define the request as an implicit:
+import javax.inject.Inject
+import org.pac4j.core.profile.CommonProfile
+import org.pac4j.play.scala.{Security, SecurityComponents}
+import play.api.mvc.{AnyContent, BaseController}
 
-```scala
-def userView = Secure("FormClient") { implicit request =>
-  Ok(views.html.index())
+class ProfileController @Inject()(override val controllerComponents: SecurityComponents)
+    extends BaseController with Security[CommonProfile] {
+  def profile = Secure("OidcClient") { implicit request: AuthenticatedRequest[AnyContent] =>
+    profiles.headOption match {
+      case Some(profile) => Ok(profile.getId)
+      case None => Unauthorized("No authenticated profile")
+    }
+  }
 }
 ```
 
-And finally in your template you can use the Pac4jScalaTemplateHelper to access the current profile:
+For manual profile operations outside `Secure`, create `PlayFrameworkParameters(request)`, obtain the context and session store from `Config`'s factories, and use `config.getProfileManagerFactory.apply(context, store)`, as in Java. Apply any resulting context response changes with `PlayWebContext.supplementResponse`.
+
+## 2) Read profiles in a Twirl template
+
+`Pac4jScalaTemplateHelper` uses the configured `Config` and session store factory. Add this binding to the Scala security module's `configure()` method:
 
 ```scala
-@import org.pac4j.play.scala.Pac4jScalaTemplateHelper
+bind(classOf[org.pac4j.play.scala.Pac4jScalaTemplateHelper[org.pac4j.core.profile.CommonProfile]])
+```
+
+Inject the helper into the controller and make it implicit for the template call:
+
+```scala
+package controllers
+
+import javax.inject.Inject
+import org.pac4j.core.profile.CommonProfile
+import org.pac4j.play.scala.{Pac4jScalaTemplateHelper, Security, SecurityComponents}
+import play.api.mvc.{AnyContent, BaseController}
+
+class TemplateController @Inject()(
+    override val controllerComponents: SecurityComponents,
+    helper: Pac4jScalaTemplateHelper[CommonProfile]
+) extends BaseController with Security[CommonProfile] {
+  implicit val templateHelper: Pac4jScalaTemplateHelper[CommonProfile] = helper
+
+  def index = Secure("OidcClient") { implicit request: AuthenticatedRequest[AnyContent] =>
+    Ok(views.html.profile("Profile"))
+  }
+}
+```
+
+In `app/views/profile.scala.html`:
+
+```scala
 @import org.pac4j.core.profile.CommonProfile
-@(title: String)(implicit pac4jScalaTemplateHelper: Pac4jScalaTemplateHelper[CommonProfile], requestHeader: RequestHeader)
+@import org.pac4j.play.scala.Pac4jScalaTemplateHelper
+@import play.api.mvc.RequestHeader
+@(title: String)(implicit helper: Pac4jScalaTemplateHelper[CommonProfile], request: RequestHeader)
 
 <h1>@title</h1>
-
-@if(pac4jScalaTemplateHelper.getCurrentProfile.isDefined) {
-  <h2>Hello user: @pac4jScalaTemplateHelper.getCurrentProfile.get.getUsername</h2>
+@for(profile <- helper.getCurrentProfile) {
+  <p>Hello @profile.getUsername</p>
 }
 ```
+
+The helper also exposes `getCurrentProfiles` and `isAuthorized("admin")` for registered authorizers.

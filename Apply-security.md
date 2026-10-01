@@ -1,113 +1,83 @@
-### 1) Protect methods with the `Secure` annotation/function
+These examples target **14.0.0** and the `OidcClient` configured in [Security configuration](https://github.com/pac4j/play-pac4j/wiki/Security-configuration).
 
-You can protect (authentication + authorization) the URLs of web application/services by using the `Secure` annotation/function.
+## 1) Protect controller actions
 
-**>> Read the [documentation](http://www.pac4j.org/docs/security-filter.html) to understand its behavior and the available options.**
+Use the Java `Secure` annotation or the Scala `Security` trait. See the [pac4j security documentation](https://www.pac4j.org/docs/security-filter.html) for clients, authorizers and matchers.
 
-For example in your controllers:
-
-*In Java:*
+### Java
 
 ```java
-@Secure(clients = "FacebookClient")
-public Result facebookIndex() {
-  return protectedIndexView();
+package controllers;
+
+import org.pac4j.play.java.Secure;
+import play.mvc.Controller;
+import play.mvc.Result;
+
+public class ProtectedController extends Controller {
+    @Secure(clients = "OidcClient")
+    public Result index() {
+        return ok("Authenticated");
+    }
 }
 ```
 
-*In Scala:*
+### Scala
+
+Bind `SecurityComponents` to `DefaultSecurityComponents` as shown in the security module, then:
 
 ```scala
-import org.pac4j.play.scala.Security
+package controllers
 
-class MyController @Inject()(val controllerComponents: SecurityComponents) extends MyBaseController with Security[CommonProfile] {
-  def facebookIndex = Secure("FacebookClient") { implicit request =>
-    Ok(views.html.protectedIndex(profiles))
+import javax.inject.Inject
+import org.pac4j.core.profile.CommonProfile
+import org.pac4j.play.scala.{Security, SecurityComponents}
+import play.api.mvc.{AnyContent, BaseController}
+
+class ProtectedController @Inject()(override val controllerComponents: SecurityComponents)
+    extends BaseController with Security[CommonProfile] {
+  def index = Secure("OidcClient") { implicit request: AuthenticatedRequest[AnyContent] =>
+    Ok(profiles.map(_.getId).mkString(", "))
   }
 }
 ```
 
-### 2) Protect URLs via the `SecurityFilter`
+The explicit `AuthenticatedRequest[AnyContent]` parameter type avoids ambiguity between Play's action and body-parser overloads in Scala 3.
 
-In order to protect multiple urls at the same time, you can use the `SecurityFilter`.
+For role checks, add `authorizers = "admin"` to `@Secure` or `Secure(...)`, using an authorizer registered in `Config` and roles assigned to the user's profile.
 
-You need to configure your application to include the `SecurityFilter` as follows:
+## 2) Protect URLs with `SecurityFilter`
 
-First define a `Filters` class in your application (if you have not yet done so).
+For applications using Play's default filter loading, add this to `application.conf`:
 
-*In Java:*
-
-```java
-package filters;
-
-import org.pac4j.play.filters.SecurityFilter;
-import play.http.HttpFilters;
-import play.mvc.EssentialFilter;
-
-import javax.inject.Inject;
-
-public class Filters implements HttpFilters {
-
-    private final SecurityFilter securityFilter;
-
-    @Inject
-    public Filters(SecurityFilter securityFilter) {
-        this.securityFilter = securityFilter;
-    }
-
-    @Override
-    public EssentialFilter[] filters() {
-        return new EssentialFilter[] { securityFilter.asJava() };
-    }
-}
+```hocon
+play.filters.enabled += "org.pac4j.play.filters.SecurityFilter"
 ```
 
-*In Scala:*
+If your application supplies its own `HttpFilters`, include the injected `SecurityFilter` in that filter list instead. Retain the Play filters your application needs. See [Play's filter configuration](https://www.playframework.com/documentation/3.0.x/Filters).
 
-```scala
-package filters
+Example rules for the OIDC configuration:
 
-import javax.inject.Inject
-import org.pac4j.play.filters.SecurityFilter
-import play.api.http.HttpFilters
-
-class Filters @Inject()(securityFilter: SecurityFilter) extends HttpFilters {
-
-  def filters = Seq(securityFilter)
-
-}
+```hocon
+pac4j.security.rules = [
+  # Public endpoints must precede the catch-all rule.
+  { "/callback([?].*)?" = {} }
+  { "/logout([?].*)?" = {} }
+  { "/assets/.*" = {} }
+  { "/health([?].*)?" = {} }
+  { "/admin(/.*|[?].*)?" = {
+      clients = "OidcClient"
+      authorizers = "admin"
+  } }
+  { "/.*" = {
+      clients = "OidcClient"
+  } }
+]
 ```
 
-Then tell your application to use the filters in `application.conf`:
+Rules match the **whole normalized path plus query string**. Repeated slashes in the path are collapsed; `/` does not need escaping. The patterns above explicitly allow query strings on the callback and logout URLs.
 
-    play.http.filters = "filters.Filters"
+Rules are considered from top to bottom. The first matching pattern is selected. Adjacent entries with exactly the same pattern are grouped, and their non-empty configurations are applied in order. Each step receives request attributes and session changes from the preceding step. A refusal stops the chain; the controller runs only after all steps grant access.
 
-Rules for the security filter can be supplied in application.conf. An example is shown below. It
-consists of a list of filter rules, where the key is a regular expression that will be used to
-match the url. Make sure that the / is escaped by \\ to make a valid regular expression.
+Each configuration can specify `clients`, `authorizers` and `matchers`. A pac4j matcher controls whether that security step runs; it does not cause the filter to search for another URL pattern. An empty rule (`{}`) explicitly leaves that URL unprotected by this filter, and a URL with no matching rule also passes through. Use a catch-all rule when the rest of the application must be protected.
 
-For each regex key, there are three subkeys: `clients`, `authorizers` and `matchers`. Here you can define the correct values, like you would supply to the `SecureAction` method in controllers.
-
-Rules are applied top to bottom. The first matching rule will define which clients and authorizers
-are used. When not provided, the value will be `null`.
-
-    pac4j.security.rules = [
-      # Admin pages need a special authorizer and login is done via a form page.
-      {"/admin/.*" = {
-        clients = "FormClient"
-        authorizers = "admin"
-      }}
-      # Rules for the REST services. These don't specify a client and will return 401
-      # when not authenticated.
-      {"/restservices/.*" = {
-      }}
-      # The login page needs to be publicly accessible.
-      {"/login.html" = {
-        clients = "AnonymousClient"
-      }}
-      # 'Catch all' rule to make sure the whole application stays secure.
-      {".*" = {
-        clients = "FormClient,TwitterClient"
-        matchers = "excludedPath"
-      }}
-    ]
+Both the filter and Scala secured actions propagate pac4j response headers, cookies and session changes to the final response. An unchanged session is not rewritten solely because security was applied.

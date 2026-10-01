@@ -1,27 +1,31 @@
-You need to define a callback endpoint using the `CallbackController` only for web applications (that is for `IndirectClient`). The callback endpoint must not be protected.
+These instructions apply to **14.0.0**. An indirect client needs a callback endpoint to complete authentication. Keep this endpoint outside the security filter and secured actions.
 
-**>> Read the [documentation](http://www.pac4j.org/docs/callback-endpoint.html) to understand its behavior and the available options.**
+See the [pac4j callback documentation](https://www.pac4j.org/docs/callback-endpoint.html) for the available options.
 
-It is defined in the `routes` file:
+In `conf/routes`:
 
-```properties
+```routes
 GET    /callback    @org.pac4j.play.CallbackController.callback(request: Request)
 ```
 
-And in the `SecurityModule`:
+If your authentication protocol posts to the callback (for example SAML POST binding), also add the corresponding `POST /callback` route. Configure Play's CSRF handling for that protocol endpoint as required; an empty pac4j filter rule does not disable Play's other filters.
 
-*In Java:*
+The [security module examples](https://github.com/pac4j/play-pac4j/wiki/Security-configuration) already bind this controller. To customize that binding, use the following in `configure()`:
+
+### Java
 
 ```java
-CallbackController callbackController = new CallbackController();
-callbackController.setDefaultUrl("/");
-bind(CallbackController.class).toInstance(callbackController);
+final var controller = new org.pac4j.play.CallbackController();
+controller.setDefaultUrl("/");
+bind(org.pac4j.play.CallbackController.class).toInstance(controller);
 ```
 
-*In Scala:*
+### Scala
 
 ```scala
-val callbackController = new CallbackController()
-callbackController.setDefaultUrl("/")
-bind(classOf[CallbackController]).toInstance(callbackController)
+val controller = new org.pac4j.play.CallbackController()
+controller.setDefaultUrl("/")
+bind(classOf[org.pac4j.play.CallbackController]).toInstance(controller)
 ```
+
+The controller receives the shared pac4j `Config` through Play injection. Configure its session store with `config.setSessionStoreFactory(...)` in the security module.

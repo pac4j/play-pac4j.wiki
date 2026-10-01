@@ -1,4 +1,17 @@
-See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
+See the [pac4j release notes](https://www.pac4j.org/docs/release-notes.html) as well.
+
+**Version 14.0.0**
+- Consolidate the build into one `play-pac4j_3` artifact for Java and Scala, with a single `src/main` and `src/test` tree.
+- Target Play 3.0.12, Scala 3.9.0 LTS, pac4j 6.5.9 and JDK 17 or later. Align Guice with Play's 6.0.0 dependency.
+- Propagate response cookies, headers and session changes from Scala secured actions and `SecurityFilter`.
+- Pass the updated request state between chained security rules and retain accumulated response changes, including when a later rule denies access.
+- Correct session merging for updates and removals while preserving explicit controller changes.
+- Honor cookie deletion and renewal when the cookie value is unchanged, and propagate `SameSite`.
+- Derive the injected `PlayCookieSessionStore` encryption key from Play's application secret; require explicit encryption configuration for manually constructed stores and discard unreadable cookie session data.
+- Correct server-name and port handling for bracketed IPv6 hosts.
+- Add 20 regression tests, bringing the test suite to 44 tests.
+
+Read the [v14 migration guide](https://github.com/pac4j/play-pac4j/wiki/Migration-guide) before upgrading, especially when using cookie sessions.
 
 **Version 13.0.3-PLAY3.0**
 - Fix the session cookie recreation

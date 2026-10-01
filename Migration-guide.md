@@ -1,3 +1,17 @@
+### -> 14.0.0
+
+- Use **JDK 17 or later, Play 3.0 and Scala 3.9.0 LTS**. This release is built and tested with Play **3.0.12** and pac4j **6.5.9**; align your additional pac4j modules at **6.5.9**.
+- Replace the old Play-suffixed version with `"org.pac4j" %% "play-pac4j" % "14.0.0"`. Version 14 has one artifact, **`play-pac4j_3`**, containing both Java and Scala APIs. Set `scalaVersion := "3.9.0"` in Java applications too. Play 2.x and Scala 2 applications must migrate their build before adopting v14.
+- Apply the Jackson dependency exclusion shown in [Dependencies](https://github.com/pac4j/play-pac4j/wiki/Dependencies) to additional pac4j modules, so their transitive databind does not conflict with Play's Jackson modules.
+- Retain Play 3.0.12's **Guice 6.0.0** dependency. Guice 7 is incompatible with its `javax.inject` integration.
+- Continue to configure the session store through **`config.setSessionStoreFactory(...)`**. Binding `SessionStore` in Guice alone is insufficient; see the updated [Java and Scala examples](https://github.com/pac4j/play-pac4j/wiki/Security-configuration).
+- **Inject `PlayCookieSessionStore` through Play** to derive its encryption key from `play.http.secret.key`. Keep that secret stable and shared by all nodes. For manual construction, pass a `DataEncrypter` with a persistent shared key or call `setDataEncrypter(...)`; an unconfigured no-argument store now fails explicitly when encryption/decryption is needed.
+- Existing cookie sessions encrypted with the former randomly generated keys cannot be read by the new default key. They are discarded and affected users must sign in again. Unreadable pac4j session data no longer causes a decryption error to fail the request. Changing Play's application secret can also invalidate Play's outer session cookie.
+- Scala secured actions and `SecurityFilter` now apply pac4j response headers, cookies and session changes. Chained rules receive the request state produced by preceding rules. Session updates/removals are merged with the controller response while preserving explicit controller changes.
+- Explicit cookie deletion or renewal is honored even when the value is unchanged; `SameSite` policies are copied to response cookies. Bracketed IPv6 hosts are handled correctly, with or without a port.
+
+See [Dependencies](https://github.com/pac4j/play-pac4j/wiki/Dependencies) for complete build settings. The earlier migration notes below remain relevant when skipping major versions.
+
 ### -> 13.x
 
 - `JdkAesDataEncrypter` replaces `ShiroAesDataEncrypter`
