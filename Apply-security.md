@@ -60,11 +60,11 @@ Example rules for the OIDC configuration:
 ```hocon
 pac4j.security.rules = [
   # Public endpoints must precede the catch-all rule.
-  { "/callback([?].*)?" = {} }
-  { "/logout([?].*)?" = {} }
+  { "/callback" = {} }
+  { "/logout" = {} }
   { "/assets/.*" = {} }
-  { "/health([?].*)?" = {} }
-  { "/admin(/.*|[?].*)?" = {
+  { "/health" = {} }
+  { "/admin(/.*)?" = {
       clients = "OidcClient"
       authorizers = "admin"
   } }
@@ -74,7 +74,7 @@ pac4j.security.rules = [
 ]
 ```
 
-Rules match the **whole normalized path plus query string**. Repeated slashes in the path are collapsed; `/` does not need escaping. The patterns above explicitly allow query strings on the callback and logout URLs.
+Rules match the **whole normalized path**; the query string is ignored. Repeated slashes in the path are collapsed; `/` does not need escaping.
 
 Rules are considered from top to bottom. The first matching pattern is selected. Adjacent entries with exactly the same pattern are grouped, and their non-empty configurations are applied in order. Each step receives request attributes and session changes from the preceding step. A refusal stops the chain; the controller runs only after all steps grant access.
 
