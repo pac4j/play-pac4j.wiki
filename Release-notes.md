@@ -2,7 +2,7 @@ See the [pac4j release notes](https://www.pac4j.org/docs/release-notes.html) as 
 
 **Version 14.0.1**
 - `SecurityFilter` rules are matched against the normalized path only; the query string is now ignored. Rules that relied on matching the query string no longer apply.
-- Update to pac4j 6.6.1.
+- Update to pac4j 6.6.1 and Scala 3.10.0.
 
 **Version 14.0.0**
 - Consolidate the build into one `play-pac4j_3` artifact for Java and Scala, with a single `src/main` and `src/test` tree.

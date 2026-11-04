@@ -1,4 +1,4 @@
-These examples target **14.0.0** and the `OidcClient` configured in [Security configuration](https://github.com/pac4j/play-pac4j/wiki/Security-configuration).
+These examples target **14.0.1** and the `OidcClient` configured in [Security configuration](https://github.com/pac4j/play-pac4j/wiki/Security-configuration).
 
 ## 1) Protect controller actions
 

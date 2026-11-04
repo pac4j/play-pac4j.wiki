@@ -1,4 +1,4 @@
-These instructions apply to **14.0.0**. Use the logout endpoint to end the application session and, when configured, the identity-provider session. Keep this endpoint outside the authentication filter so that it also works after a session has expired.
+These instructions apply to **14.0.1**. Use the logout endpoint to end the application session and, when configured, the identity-provider session. Keep this endpoint outside the authentication filter so that it also works after a session has expired.
 
 See the [pac4j logout documentation](https://www.pac4j.org/docs/logout-endpoint.html) for the available options.
 

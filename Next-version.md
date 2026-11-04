@@ -1,4 +1,4 @@
-**14.0.0 is the latest stable release.** Use `"org.pac4j" %% "play-pac4j" % "14.0.0"` for released applications; see [Dependencies](https://github.com/pac4j/play-pac4j/wiki/Dependencies).
+**14.0.1 is the latest stable release.** Use `"org.pac4j" %% "play-pac4j" % "14.0.1"` for released applications; see [Dependencies](https://github.com/pac4j/play-pac4j/wiki/Dependencies).
 
 ## Development snapshots
 
@@ -10,4 +10,4 @@ Snapshot artifacts published by GitHub Actions are available from the Central Po
 resolvers += "Central Portal Snapshots" at "https://central.sonatype.com/repository/maven-snapshots/"
 ```
 
-The snapshot resolver is not required for `14.0.0`. See [release notes](https://github.com/pac4j/play-pac4j/wiki/Release-notes) for published changes and the [migration guide](https://github.com/pac4j/play-pac4j/wiki/Migration-guide) for compatibility changes.
+The snapshot resolver is not required for `14.0.1`. See [release notes](https://github.com/pac4j/play-pac4j/wiki/Release-notes) for published changes and the [migration guide](https://github.com/pac4j/play-pac4j/wiki/Migration-guide) for compatibility changes.

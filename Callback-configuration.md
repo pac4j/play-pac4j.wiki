@@ -1,4 +1,4 @@
-These instructions apply to **14.0.0**. An indirect client needs a callback endpoint to complete authentication. Keep this endpoint outside the security filter and secured actions.
+These instructions apply to **14.0.1**. An indirect client needs a callback endpoint to complete authentication. Keep this endpoint outside the security filter and secured actions.
 
 See the [pac4j callback documentation](https://www.pac4j.org/docs/callback-endpoint.html) for the available options.
 

@@ -1,3 +1,8 @@
+### -> 14.0.1
+
+- Use **Scala 3.10.0 or later**: this release is compiled with Scala 3.10.0 and cannot be used from a Scala 3.9 build. Set `scalaVersion := "3.10.0"` in Java applications too. Align your additional pac4j modules at **6.6.1**.
+- `SecurityFilter` rules are now matched against the normalized path only; the query string is ignored. A rule that relied on matching the query string no longer applies. Suffixes like `([?].*)?` that accepted a query string are no longer needed, but remain harmless.
+
 ### -> 14.0.0
 
 - Use **JDK 17 or later, Play 3.0 and Scala 3.9.0 LTS**. This release is built and tested with Play **3.0.12** and pac4j **6.5.9**; align your additional pac4j modules at **6.5.9**.

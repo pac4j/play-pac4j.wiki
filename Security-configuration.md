@@ -1,6 +1,6 @@
 ## 1) Configure clients and the session store
 
-These examples target **14.0.0** and use OpenID Connect with `pac4j-oidc` **6.5.9**. The [pac4j Config documentation](https://www.pac4j.org/docs/config.html) explains clients, authorizers and matchers.
+These examples target **14.0.1** and use OpenID Connect with `pac4j-oidc` **6.6.1**. The [pac4j Config documentation](https://www.pac4j.org/docs/config.html) explains clients, authorizers and matchers.
 
 Register your module and configure your identity provider in `conf/application.conf`:
 
